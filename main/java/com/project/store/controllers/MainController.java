@@ -160,10 +160,10 @@ public class MainController {
         UsuarioService usuarioService = context.getBean(UsuarioService.class);
 
         Usuario usuario = usuarioService.obterPorEmail(email);
-
+         
         if (usuario != null && usuario.isAtivo()&& senha.equals(usuario.getSenhaHash())) {
             session.setAttribute("usuarioLogado", usuario);
-
+        
             // Direciona o cliente para a vitrine.
             if ("CLIENTE".equalsIgnoreCase(usuario.getTipoUsuario())) {
 

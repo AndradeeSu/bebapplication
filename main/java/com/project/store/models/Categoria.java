@@ -4,7 +4,7 @@ public enum Categoria {
 
     ESPELHOS(1, "Espelhos"),
     AGENDAS(2, "Agendas"),
-    CHAVEIROS(3, "Chaveiros"),
+    CAMISAS(3, "Camisas"),
     BOTTONS(4, "Bottons"),
     AZULEJOS(6, "Azulejos 20x20"),
     GARRAFAS(7, "Garrafas"),

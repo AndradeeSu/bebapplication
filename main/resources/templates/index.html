@@ -151,9 +151,17 @@
             <a class="category-link" th:each="categoria : ${categorias}"
                th:href="@{/(categoriaId=${categoria.idCategoria})} + '#catalogo'"
                th:attr="aria-current=${categoria.idCategoria == categoriaIdSelecionada ? 'true' : null}">
-                <span class="category-icon" aria-hidden="true">
-                    <img th:src="@{/images/{arquivo}(arquivo=${#strings.toLowerCase(categoria.name()) + '.png'})}"
-                         alt="" width="88" height="88" loading="lazy" onerror="this.hidden = true">
+                <span class="category-icon" th:switch="${categoria.name()}">
+                    <img th:case="'ESPELHOS'" th:src="@{/images/espelho.jpg}" alt="Espelhos">
+                    <img th:case="'AGENDAS'" th:src="@{/images/agenda.png}" alt="Agendas">
+                    <img th:case="'AZULEJOS'" th:src="@{/images/azulejo.jpg}" alt="Azulejos">
+                    <img th:case="'BOTTONS'" th:src="@{/images/botton.jpg}" alt="Bottons">
+                    <img th:case="'CANECAS'" th:src="@{/images/caneca.png}" alt="Canecas">
+                    <img th:case="'CAMISAS'" th:src="@{/images/chaveiro.jpg}" alt="Chaveiros">
+                    <img th:case="'COPOS'" th:src="@{/images/copo.jpg}" alt="Copos">
+                    <img th:case="'GARRAFAS'" th:src="@{/images/garrafa.jpg}" alt="Garrafas">
+                    <img th:case="'MOUSE_PAD'" th:src="@{/images/mousepad.jpg}" alt="Mouse Pad">
+                    <img th:case="*" th:src="@{/images/icon.png}" th:alt="${categoria.descricao}">
                 </span>
             </a>
         </div>

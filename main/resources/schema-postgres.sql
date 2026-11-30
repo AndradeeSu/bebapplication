@@ -78,7 +78,7 @@ INSERT INTO categoria (id_categoria, nome, descricao, ativo)
 VALUES
     (1, 'Espelhos', 'Espelhos personalizados', TRUE),
     (2, 'Agendas', 'Agendas personalizadas', TRUE),
-    (3, 'Chaveiros', 'Chaveiros personalizados', TRUE),
+    (3, 'Camisa', 'Camisas personalizadas', TRUE),
     (4, 'Bottons', 'Bottons personalizados', TRUE),
     (5, 'Azulejos', 'Azulejos personalizados 20x20', TRUE),
     (6, 'Garrafas', 'Garrafas personalizadas', TRUE),
@@ -87,17 +87,28 @@ VALUES
     (9, 'Mouse Pad', 'Mouse pads personalizados', TRUE)
 ON CONFLICT (id_categoria) DO NOTHING;
 
+-- CLIENTE TESTE INICIAL
+INSERT INTO usuario ( id_usuario, nome, email, senha_hash, tipo_usuario, ativo, criado_em)
+VALUES (321, 'Teste da Silva', 'login@poo.com', 123, 'CLIENTE', TRUE, '2026-11-30 15:02:20.160637') 
+ON CONFLICT (id_usuario) DO NOTHING;
+
+INSERT INTO cliente (id_cliente,id_usuario,telefone,cep,logradouro,numero,complemento,bairro,cidade,uf,ativo)
+VALUES (1,321,'13987321654','11425780','AV SEN', 221, 'nada', 'vila maia', 'santos','sp',TRUE)ON CONFLICT (id_cliente) DO NOTHING;
+
 -- PRODUTOS PARA O CATÁLOGO
 INSERT INTO produto (id_categoria, nome, descricao, preco, quantidade_estoque, caminho_imagem, ativo) VALUES
-    (1, 'Espelho Personalizado', 'Espelho compacto personalizado com estampas e artes exclusivas.', 25.00, 20, 'espelho.png', TRUE),
-    (2, 'Agenda Personalizada', 'Agenda personalizada com capa estampada e acabamento de qualidade.', 45.00, 20, 'agenda.png', TRUE),
-    (3, 'Chaveiro Personalizado', 'Chaveiro personalizado com impressão de imagens, nomes ou frases.', 12.00, 20, 'chaveiro.png', TRUE),
-    (4, 'Botton Personalizado', 'Botton personalizado com arte exclusiva para lembranças e divulgação.', 8.00, 20, 'botton.png', TRUE),
-    (5, 'Azulejo Personalizado 20x20', 'Azulejo de 20x20 cm personalizado com fotos, ilustrações ou mensagens.', 40.00, 20, 'azulejo.png', TRUE),
-    (6, 'Garrafa Personalizada', 'Garrafa personalizada com impressão de artes e nomes.', 38.00, 20, 'garrafa.png', TRUE),
-    (7, 'Copo Personalizado', 'Copo personalizado com estampas e artes exclusivas.', 22.00, 20, 'copo.png', TRUE),
-    (8, 'Caneca Personalizada', 'Caneca de cerâmica personalizada por sublimação.', 35.00, 20, 'caneca.png', TRUE),
-    (9, 'Mouse Pad Personalizado', 'Mouse pad personalizado com superfície estampada e base antiderrapante.', 30.00, 20, 'mousepad.png', TRUE)
+    (1, 'Espelho Personalizado', 'Espelho compacto personalizado com estampas e artes exclusivas.', 25.00, 20, 'espelho.jpg', TRUE),
+    (2, 'Agenda 2027', 'Agenda personalizada com capa estampada e acabamento de qualidade.', 45.00, 20, 'agenda.png', TRUE),
+    (3, 'Camisa Natal Personalizada', 'Camisa personalizado com impressão de imagens, nomes ou frases.', 40.00, 20, 'camisanatal.jpg', TRUE),
+    (4, 'Botton Personalizado', 'Botton personalizado com arte exclusiva para lembranças e divulgação.', 8.00, 20, 'botton.jpg', TRUE),
+    (5, 'Azulejo Personalizado 20x20', 'Azulejo de 20x20 cm personalizado com fotos, ilustrações ou mensagens.', 40.00, 20, 'azulejo.jpg', TRUE),
+    (6, 'Garrafa Personalizada', 'Garrafa personalizada com impressão de artes e nomes.', 38.00, 20, 'garrafa.jpg', TRUE),
+    (7, 'Copo Colorido Personalizado', 'Copo personalizado com estampas e artes exclusivas.', 15.00, 20, 'copo.jpg', TRUE),
+    (8, 'Caneca Natal com Nome', 'Caneca de cerâmica personalizada por sublimação.', 35.00, 20, 'canecanatal.jpg', TRUE),
+    (9, 'Mouse Pad Personalizado', 'Mouse pad personalizado com superfície estampada e base antiderrapante.', 30.00, 20, 'mousepad.jpg', TRUE),
+    (2, 'Agenda Personalizada com Nome', 'Agenda personalizada com capa estampada e acabamento de qualidade.', 50.00, 20, 'agendab.jpg', TRUE),
+    (3, 'Camisa Estampada', 'Camisa personalizado com impressão de imagens, nomes ou frases.', 45.00, 20, 'camisa.jpg', TRUE),
+    (8, 'Caneca Estampa Nome', 'Caneca de cerâmica personalizada por sublimação.', 35.00, 20, 'caneca.png', TRUE)
 ON CONFLICT DO NOTHING;
 
 

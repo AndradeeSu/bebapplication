@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerenciar produtos · B&B Personalizados</title>
+    <link rel="stylesheet" th:href="@{/index.css}">
+</head>
+<body>
+<div class="topbar">
+    <div class="wrap"><span>Painel administrativo</span> <a class="logo">B&B<span>Personalizados</span></a><a th:href="@{/}">Ver loja</a></div>
+</div>
+
+<main class="container">
+    <nav class="actions toolbar" aria-label="Painel do proprietário">
+        <a class="button secondary" th:href="@{/admin/produtos}">Produtos</a>
+        <a class="button secondary" th:href="@{/admin/estoque}">Estoque</a>
+        <a class="button secondary" th:href="@{/admin/pedidos}">Gerenciar pedidos</a>
+        <a th:href="@{/logout}">Sair</a>
+    </nav>
+    <div class="toolbar">
+        <h1>Produtos</h1>
+        <a class="button" th:href="@{/admin/produto/novo}">Novo produto</a>
+    </div>
+
+    <p th:if="${#lists.isEmpty(produtos)}">Nenhum produto cadastrado.</p>
+    <div class="table-scroll" th:unless="${#lists.isEmpty(produtos)}">
+        <table aria-label="Produtos cadastrados">
+            <thead>
+                <tr>
+                    <th scope="col">Produto</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Preço</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            <tr th:each="produto : ${produtos}">
+                <th scope="row" th:text="${produto.nome}"></th>
+                <td th:text="${produto.nomeCategoria}"></td>
+                <td th:text="|R$ ${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}|"></td>
+                <td th:text="${produto.ativo ? 'Ativo' : 'Inativo'}"></td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/admin/produto/{id}/editar(id=${produto.idProduto})}">Editar</a>
+
+                        <form method="post"
+                            th:action="@{/admin/produto/{id}/deletar(id=${produto.idProduto})}"
+                            onsubmit="return confirm('Excluir ou inativar este produto?')">
+                            <button class="secondary" type="submit">Excluir ou inativar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+        </table>
+    </div>
+</main>
+
+<!--Rodapé-->
+<footer class="layout-footer">
+    <div class="wrap">
+        <div class="fcols">
+            <div>
+                <h4><a class="logo">B&B <span>Personalizados</span></a></h4>
+                <p>Produtos personalizados para marcas e pessoas.</p>
+            </div>
+            <div>
+                <h4>Categorias</h4>
+                <ul><li><a >Todos Produtos</a></li><li><a >Categorias</a></li><li><a >Por Segmento</a></li><li><a >Promoção</a></li></ul>
+            </div>
+            <div>
+                <h4>Institucional</h4>
+                <ul><li><a >Sobre a empresa</a><li><a >Como comprar</a><a >Envio</a></li><li><a >Pagamento</a></li><li><a >Trocas e devoluções</a></li><li><a >Fale conosco</a></li></ul>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <ul><li>WhatsApp: (13) 98765-4321</li><li>contato@bebpersonalizados.com</li><li>Av. Senador Feijó, 333<br>Santos, SP </li><li>Segunda a sexta: 7h às 18h<br>Sábado: 7h às 15h</li></ul>
+            </div>
+            </div>
+        <p class="copy">© B&B Personalizados. Todos os direitos reservados.</p>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrinho · B&B Personalizados</title>
+    <link rel="stylesheet" th:href="@{/index.css}">
+</head>
+<body>
+<div class="topbar">
+    <div class="wrap"><span> 📞 WhatsApp: (13) 98765-4321   
+         ✉️ contato@bebpersonalizados.com</span> <a class="logo" th:href="@{/}">B&B<span>Personalizados</span></a>
+        </div>
+    </div>
+</div>
+<header class="header"
+        th:with="dono=${usuarioLogado != null and 'PROPRIETARIO'.equalsIgnoreCase(usuarioLogado.tipoUsuario)}">
+    <div class="wrap">
+        <a class="logo" th:href="@{/}">B&B <span>Personalizados</span></a>
+        <form class="search" method="get" th:action="@{/}" role="search">
+            <input type="search" name="busca" aria-label="Buscar produtos" placeholder="O que você procura?">
+            <button type="submit">Buscar</button>
+        </form>
+        <nav class="actions" aria-label="Conta e compras">
+            <a th:if="${usuarioLogado == null}" th:href="@{/login}">Minha conta</a>
+            <a th:if="${usuarioLogado != null and !dono}" th:href="@{/meus-pedidos}">Meus pedidos</a>
+            <a th:if="${dono}" th:href="@{/admin/produtos}">Administração</a>
+            <a class="cart" th:href="@{/carrinho}" aria-current="page">
+                Carrinho <b th:if="${carrinhoQtd != null}" th:text="${carrinhoQtd}"></b>
+            </a>
+            <a th:if="${usuarioLogado != null}" th:href="@{/logout}">Sair</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Seu carrinho</h1>
+    <p th:if="${#lists.isEmpty(itensCarrinho)}">Seu carrinho está vazio.</p>
+
+    <section th:unless="${#lists.isEmpty(itensCarrinho)}" aria-label="Itens do carrinho">
+        <article class="panel cart-item" th:each="item : ${itensCarrinho}">
+            <div>
+                <h2><a th:href="@{/produto/{id}(id=${item.idProduto})}" th:text="${item.produto.nome}"></a></h2>
+                <p th:text="|Preço unitário: R$ ${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}|"></p>
+                <strong th:text="|Subtotal: R$ ${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}|"></strong>
+            </div>
+            <form class="filters" method="post" th:action="@{/carrinho/atualizar}">
+                <input type="hidden" name="idProduto" th:value="${item.idProduto}">
+                <label>Quantidade
+                    <input class="quantity" type="number" name="quantidade" min="1"
+                           th:value="${item.quantidade}" required>
+                </label>
+                <button type="submit">Atualizar</button>
+            </form>
+            <form method="post" th:action="@{/carrinho/remover}">
+                <input type="hidden" name="idProduto" th:value="${item.idProduto}">
+                <button class="secondary" type="submit">Remover</button>
+            </form>
+        </article>
+        <p class="total" th:text="|Total: R$ ${#numbers.formatDecimal(valorTotalCarrinho, 1, 'POINT', 2, 'COMMA')}|"></p>
+        <a class="button" th:href="@{/checkout}">Ir para pagamento</a>
+    </section>
+    <p><a th:href="@{/#catalogo}">Continuar comprando</a></p>
+</main>
+
+<!--Rodapé-->
+<footer class="layout-footer">
+    <div class="wrap">
+        <div class="fcols">
+            <div>
+                <h4><a class="logo">B&B <span>Personalizados</span></a></h4>
+                <p>Produtos personalizados para marcas e pessoas.</p>
+            </div>
+            <div>
+                <h4>Categorias</h4>
+                <ul><li><a >Todos Produtos</a></li><li><a >Categorias</a></li><li><a >Por Segmento</a></li><li><a >Promoção</a></li></ul>
+            </div>
+            <div>
+                <h4>Institucional</h4>
+                <ul><li><a >Sobre a empresa</a><li><a >Como comprar</a><a >Envio</a></li><li><a >Pagamento</a></li><li><a >Trocas e devoluções</a></li><li><a >Fale conosco</a></li></ul>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <ul><li>WhatsApp: (13) 98765-4321</li><li>contato@bebpersonalizados.com</li><li>Av. Senador Feijó, 333<br>Santos, SP </li><li>Segunda a sexta: 7h às 18h<br>Sábado: 7h às 15h</li></ul>
+            </div>
+            </div>
+        <p class="copy">© B&B Personalizados. Todos os direitos reservados.</p>
+    </div>
+</footer>
+</body>
+</html>

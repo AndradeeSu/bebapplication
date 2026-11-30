@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulário de produto · B&B Personalizados</title>
+    <link rel="stylesheet" th:href="@{/index.css}">
+</head>
+<body>
+<div class="topbar">
+    <div class="wrap"><span>Painel administrativo</span><a class="logo">B&B<span>Personalizados</span></a><a th:href="@{/}">Ver loja</a></div>
+</div>
+
+<main class="container narrow">
+    <p><a th:href="@{/admin/produtos}">← Voltar aos produtos</a></p>
+    <p class="message error" role="alert" th:if="${erro}" th:text="${erro}"></p>
+    <h1 th:if="${produto == null}">Produto indisponível</h1>
+
+    <section class="panel" th:if="${produto != null}" th:with="edicao=${produto.idProduto > 0}">
+        <h1 th:text="${edicao ? 'Editar produto' : 'Novo produto'}"></h1>
+        <form class="stack" method="post" enctype="multipart/form-data" th:object="${produto}"
+              th:action="${edicao} ? @{/admin/produto/{id}/editar(id=${produto.idProduto})} : @{/admin/produto/salvar}">
+            <label>Nome <input th:field="*{nome}" maxlength="150" required></label>
+            <label>Categoria
+                <select name="idCategoria" required>
+                    <option value="" disabled th:selected="${produto.idCategoria == 0}">
+                        Selecione uma categoria
+                    </option>
+                    <option th:each="categoria : ${categorias}"
+                            th:value="${categoria.idCategoria}"
+                            th:selected="${categoria.idCategoria == produto.idCategoria}"
+                            th:text="${categoria.descricao}">
+                    </option>
+                </select>
+            </label>
+            <label>Descrição <textarea th:field="*{descricao}" rows="4"></textarea></label>
+            <label>Preço em reais
+                <input type="number" th:field="*{preco}" step="0.01" min="0" max="99999999.99" required>
+            </label>
+            <label th:unless="${edicao}">
+                Quantidade inicial em estoque
+                <input type="number" th:field="*{quantidadeEstoque}"
+                    min="0" max="2147483647" step="1" required>
+            </label>
+
+            <p class="message error" role="alert" th:if="${param.estoqueInvalido != null}">
+                Informe uma quantidade maior ou igual a zero.
+            </p>
+            <img class="image-preview" th:if="${!#strings.isEmpty(produto.caminhoImagem)}"
+                 th:src="@{/images/{nomeArquivo}(nomeArquivo=${produto.caminhoImagem})}"
+                 alt="Imagem atual do produto">
+            <label>Imagem do produto <input type="file" name="imagemFile" accept="image/*"></label>
+            <label class="checkbox">
+                <input type="checkbox" th:field="*{ativo}"> Disponível no catálogo
+            </label>
+            <button type="submit">Salvar produto</button>
+        </form>
+    </section>
+</main>
+
+<!--Rodapé-->
+<footer class="layout-footer">
+    <div class="wrap">
+        <div class="fcols">
+            <div>
+                <h4><a class="logo">B&B <span>Personalizados</span></a></h4>
+                <p>Produtos personalizados para marcas e pessoas.</p>
+            </div>
+            <div>
+                <h4>Categorias</h4>
+                <ul><li><a >Todos Produtos</a></li><li><a >Categorias</a></li><li><a >Por Segmento</a></li><li><a >Promoção</a></li></ul>
+            </div>
+            <div>
+                <h4>Institucional</h4>
+                <ul><li><a >Sobre a empresa</a><li><a >Como comprar</a><a >Envio</a></li><li><a >Pagamento</a></li><li><a >Trocas e devoluções</a></li><li><a >Fale conosco</a></li></ul>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <ul><li>WhatsApp: (13) 98765-4321</li><li>contato@bebpersonalizados.com</li><li>Av. Senador Feijó, 333<br>Santos, SP </li><li>Segunda a sexta: 7h às 18h<br>Sábado: 7h às 15h</li></ul>
+            </div>
+            </div>
+        <p class="copy">© B&B Personalizados. Todos os direitos reservados.</p>
+    </div>
+</footer>
+</body>
+</html>

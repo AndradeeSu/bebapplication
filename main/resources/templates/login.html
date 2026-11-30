@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar · B&B Personalizados</title>
+    <link rel="stylesheet" th:href="@{/index.css}">
+    
+</head>
+<body>
+<div class="topbar">
+    <div class="wrap"><span> 📞 WhatsApp: (13) 98765-4321   
+         ✉️ contato@bebpersonalizados.com</span> <a class="logo" th:href="@{/}">B&B<span>Personalizados</span></a>
+        </div>
+    </div>
+</div>
+
+
+<main class="container narrow">
+    <section class="panel">
+        <h1>Entrar</h1>
+        <p class="message error" role="alert" th:if="${param.error != null}">E-mail ou senha inválidos.</p>
+        <p class="message" th:if="${param.precisaLogin != null}">Entre para acessar esta página.</p>
+        <p class="message" th:if="${param.cadastrado != null}">Cadastro concluído. Entre com seu e-mail e senha.</p>
+        <p class="message" th:if="${param.logout != null}">Você saiu da sua conta.</p>
+        <form class="stack" method="post" th:action="@{/login}">
+            <label>E-mail <input type="email" name="username" autocomplete="username" required></label>
+            <label>Senha <input type="password" name="password" autocomplete="current-password" required></label>
+            <button type="submit">Entrar</button>
+        </form>
+        <p>Primeira vez aqui? <a th:href="@{/cadastro}">Criar conta</a></p>
+    </section>
+</main>
+
+<!--Rodapé-->
+<footer class="layout-footer">
+    <div class="wrap">
+        <div class="fcols">
+            <div>
+                <h4><a class="logo">B&B <span>Personalizados</span></a></h4>
+                <p>Produtos personalizados para marcas e pessoas.</p>
+            </div>
+            <div>
+                <h4>Categorias</h4>
+                <ul><li><a >Todos Produtos</a></li><li><a >Categorias</a></li><li><a >Por Segmento</a></li><li><a >Promoção</a></li></ul>
+            </div>
+            <div>
+                <h4>Institucional</h4>
+                <ul><li><a >Sobre a empresa</a><li><a >Como comprar</a><a >Envio</a></li><li><a >Pagamento</a></li><li><a >Trocas e devoluções</a></li><li><a >Fale conosco</a></li></ul>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <ul><li>WhatsApp: (13) 98765-4321</li><li>contato@bebpersonalizados.com</li><li>Av. Senador Feijó, 333<br>Santos, SP </li><li>Segunda a sexta: 7h às 18h<br>Sábado: 7h às 15h</li></ul>
+            </div>
+            </div>
+        <p class="copy">© B&B Personalizados. Todos os direitos reservados.</p>
+    </div>
+</footer>
+</body>
+</html>
